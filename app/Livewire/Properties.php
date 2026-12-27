@@ -3,20 +3,20 @@
 namespace App\Livewire;
 
 use App\Models\Property;
-use Illuminate\View\View;
+use Illuminate\Contracts\View\View;
+use Livewire\Attributes\UsePagination;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+#[UsePagination(theme: 'bootstrap')]
 class Properties extends Component
 {
     use WithPagination;
 
-    protected $paginationTheme = 'bootstrap';
-
     public function render(): View
     {
-        $properties = Property::paginate();
-
-        return view('livewire.properties', compact('properties'));
+        return view('livewire.properties', [
+            'properties' => Property::paginate(),
+        ]);
     }
 }

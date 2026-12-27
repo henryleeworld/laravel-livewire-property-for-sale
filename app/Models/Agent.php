@@ -2,18 +2,14 @@
 
 namespace App\Models;
 
+use Database\Factories\AgentFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[Fillable(['full_name', 'description', 'title', 'photo', 'twitter', 'facebook', 'linkedin', 'instagram'])]
 class Agent extends Model
 {
-    /** @use HasFactory<\Database\Factories\AgentFactory> */
+    /** @use HasFactory<AgentFactory> */
     use HasFactory;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = ['full_name', 'description', 'title', 'photo', 'twitter', 'facebook', 'linkedin', 'instagram'];
 }

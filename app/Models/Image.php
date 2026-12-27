@@ -2,18 +2,14 @@
 
 namespace App\Models;
 
+use Database\Factories\ImageFactory;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+#[Fillable(['property_id', 'image'])]
 class Image extends Model
 {
-    /** @use HasFactory<\Database\Factories\ImageFactory> */
+    /** @use HasFactory<ImageFactory> */
     use HasFactory;
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
-    protected $fillable = ['property_id', 'image'];
 }
